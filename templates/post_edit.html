@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Редактирование поста</h1>
+
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/posts/{{ post.id }}/edit">
+    <input type="text" name="title" value="{{ post.title }}" required>
+    <textarea name="body" rows="10" required>{{ post.body }}</textarea>
+    <button type="submit">Сохранить</button>
+    <a href="/posts/{{ post.id }}" class="btn" style="background: #6b7280;">Отмена</a>
+</form>
+{% endblock %}

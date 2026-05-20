@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+
+<div class="post-meta">
+    Автор: {{ author.username if author else 'Неизвестен' }} | 
+    Дата: {{ post.created_at.strftime('%d.%m.%Y %H:%M') if post.created_at else 'Дата не указана' }}
+</div>
+
+<div class="post-content">
+    {{ post.body }}
+</div>
+
+<div class="post-actions">
+    <a href="/" class="btn">← На главную</a>
+    {% if is_author %}
+        <a href="/posts/{{ post.id }}/edit" class="btn btn-edit">✏ Редактировать</a>
+        <form method="post" action="/posts/{{ post.id }}/delete" style="display: inline; margin: 0; padding: 0; box-shadow: none;">
+            <button type="submit" class="btn btn-delete" onclick="return confirm('Удалить пост?')">🗑 Удалить</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}
